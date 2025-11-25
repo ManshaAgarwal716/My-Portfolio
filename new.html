@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mansha Agarwal | Portfolio</title>
+  <style>
+    :root {
+      --bg-dark: #18181b;
+      --text: #f4f4f5;
+      --accent1: #a855f7;
+      --accent2: #f472b6;
+      --accent3: #60a5fa;
+      --border: #a855f750;
+      --round: 2rem;
+    }
+    body {
+      margin: 0;
+      font-family: "Inter", Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 99;
+      background: rgba(24,24,27,0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      height: 70px;
+      width: 100vw;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 auto;
+      max-width: 1200px;
+      padding: 16px 32px;
+    }
+    nav .brand {
+      font-size: 2rem;
+      font-weight: bold;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    nav .menu {
+      display: flex; gap: 36px;
+    }
+    nav .menu a {
+      color: #f1f1f1;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav .menu a:hover {
+      color: var(--accent1);
+    }
+    main { margin-top: 70px; }
+    section h2 { font-size: 2.2rem; font-weight: bold; margin-bottom: 1.7rem; color: var(--text); text-align: center;}
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* HERO */
+    #hero { min-height: 90vh; display: flex; align-items: center; justify-content: center; padding: 0 2vw;}
+    #hero > div { text-align: center; max-width: 700px; margin: auto;}
+    #hero h1 { font-size: 3rem; font-weight: bold; margin-bottom: 1.7rem; line-height: 1.1; color: var(--text);}
+    #hero p { font-size: 1.2rem; margin-bottom: 2rem; color: #dbdbe0;}
+    .hero-roles {
+      font-size: 1.6rem; font-weight: bold;
+      background: linear-gradient(90deg, var(--accent3), var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 2rem;
+    }
+    .hero-btns {
+      display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem;
+    }
+    .hero-btns a {
+      display: inline-block;
+      padding: 0.9em 2.5em;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #fff;
+      border: none;
+      transition: box-shadow 0.2s, scale 0.2s;
+      box-shadow: 0 0 14px 0 #a855f740;
+    }
+    .hero-btns a:last-child {
+      background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: #f4f4f5;
+    }
+    .hero-btns a:hover { box-shadow: 0 2px 24px #a855f780; scale: 1.03;}
+    @media (max-width: 700px) {
+      #hero h1 { font-size: 2rem;}
+    }
+    /* ABOUT */
+    #about .card {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: var(--round);
+      padding: 2rem; box-shadow: 0 4px 24px 0 #00000020;
+    }
+    #about p { color: #dddddf; margin-bottom: 1.1em;}
+    #about .quote { color: var(--accent1); border-left: 4px solid var(--accent1); padding-left: 1.2rem; font-style: italic; font-size: 1.2em; margin-top: 1.5em;}
+    /* SKILLS */
+    #skills .skills-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px;}
+    #skills .skill-card {
+      background: rgba(255,255,255,0.04); border: 1px solid #60a5fa55; border-radius: var(--round);
+      padding: 2rem; transition: box-shadow 0.25s, scale 0.16s, border 0.25s; box-shadow: 0 1px 14px 0 #18181b60;
+    }
+    #skills .skill-card:hover { border-color: var(--accent3); box-shadow: 0 4px 32px 0 #60a5fa77; scale: 1.035;}
+    .cat-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 22px; color: var(--text); position: relative;}
+    .cat-title span { position: absolute; bottom: -6px; left: 0; width: 55px; height: 5px; border-radius: 2.5px; background: linear-gradient(90deg, var(--accent1), var(--accent3));}
+    .skills-list { display: flex; flex-direction: column; gap: 13px;}
+    .skills-list .skill {
+      background: linear-gradient(90deg, var(--accent1)10%, var(--accent3)60%);
+      background-size: 120% 100%; background-position: left;
+      color: #f4f4f5; font-weight: 600; border-radius: 13px; padding: 0.62em 1.2em;
+      text-align: center; border: 1px solid #a855f720; letter-spacing: 0.8px;
+      transition: background 0.18s, box-shadow 0.18s; box-shadow: 0 1.5px 8.5px #a855f730;
+    }
+    .skills-list .skill:hover { background-position: right; box-shadow: 0 2px 16px #a855f760;}
+    @media (max-width:1000px) { #skills .skills-grid { grid-template-columns: 1fr; } .cat-title { text-align:center;}}
+    /* PROJECTS */
+    #projects .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px;}
+    #projects .proj-card {
+      background: rgba(255,255,255,0.04); border: 1px solid #f472b66a;
+      border-radius: var(--round); padding: 2.1rem; position: relative; overflow: hidden; box-shadow: 0 2px 24px #f472b620;
+      transition: border 0.19s, box-shadow 0.18s, scale 0.17s;
+    }
+    #projects .proj-card:hover { border-color: var(--accent2); box-shadow: 0 8px 50px #f472b6cc; scale: 1.03;}
+    #projects .proj-card h3 { font-size: 1.25rem; color: var(--text); margin-bottom: 0.7em;}
+    #projects .proj-card p { color: #e6e6e6; margin-bottom: 0.9em;}
+    .proj-techs { margin-bottom: 1.1em; display: flex; gap: 10px; flex-wrap: wrap;}
+    .proj-tech { display: inline-block; padding: 0.22em 1.05em; border-radius: 999px; font-size: 0.95em; background: #a855f723; color: #c7aafd; border: none; cursor: default; font-weight: 600;}
+    .proj-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent2); text-decoration: none; font-weight: 600; transition: color 0.18s, gap 0.18s;}
+    .proj-link:hover { color: #fda4af; gap: 14px;}
+    @media (max-width:880px) { #projects .proj-grid { grid-template-columns: 1fr; }}
+    /* PHILOSOPHY */
+    .philosophy { text-align: center; margin: 74px auto; max-width: 600px; color: var(--accent1); font-size: 1.35em; font-style: italic; font-weight: 400;}
+    .philosophy .alt { color: var(--accent3); margin-top:26px;}
+    /* CONTACT */
+    .contact-card { background: rgba(255,255,255,0.04); border: 1px solid #60a5fa66; border-radius: var(--round); padding: 2.3rem; box-shadow: 0 4px 36px #60a5fa09; text-align: center;}
+    .contact-socials { display: flex; justify-content: center; gap: 32px; margin-top: 1em;}
+    .contact-socials a, .contact-socials .email-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; width: 54px; height: 54px;
+      background: #252438;
+      border: 1.4px solid #a855f730;
+      transition: box-shadow 0.18s, border 0.18s, scale 0.17s;
+      color: #fff; font-size: 1.5em; text-decoration: none; font-weight: bold;
+    }
+    .contact-socials a:hover {
+      box-shadow: 0 4px 30px #a855f760;
+      border: 2px solid var(--accent1); scale: 1.09; color: var(--accent1);
+    }
+    .contact-socials .email-link {
+      border: 1.4px solid #60a5fa66;
+      font-size: 1.02em; background: #252438; color: #60a5fa;
+      padding: 0 22px; width: auto; height: 54px; border-radius: 24px;
+      letter-spacing: 0.7px; display: flex; gap: 8px;
+      align-items: center;
+    }
+    .contact-socials .email-link:hover {
+      background: #60a5fa20; color: #fff; box-shadow: 0 4px 30px #60a5fa30; border: 2px solid var(--accent3);
+    }
+    footer { padding: 2em 0; text-align: center; color: #a6a6b0; font-size: 1em; border-top: 1px solid #a855f720; margin-top: 3em;}
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#hero" class="brand">MA</a>
+    <div class="menu">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="hero">
+    <div>
+      <h1>Hi, I'm <span class="gradient-text">Mansha Agarwal</span></h1>
+      <p>I build experiences that blend logic, design, and creativity.</p>
+      <div class="hero-roles">Frontend Developer | UI Lover</div>
+      <div class="hero-btns">
+        <a href="#projects">View Work</a>
+        <a href="#contact">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" style="padding:4em 2vw;">
+    <div class="card">
+      <h2>About <span class="gradient-text">Me</span></h2>
+      <p>
+        I'm a <strong>Creative Developer</strong>, <strong>Logical Thinker</strong>, and <strong>Tech Learner</strong> deeply driven toward coding, thoughtful problem-solving, and crafting meaningful digital interfaces.
+      </p>
+      <p>
+        As an <strong>observant</strong>, <strong>logical</strong>, <strong>creative</strong>, and <strong>detail-focused</strong> individual, I'm passionate about clean UI/UX, solving tricky bugs calmly, exploring AI tools, open-source collaboration, automation, and building clever micro-projects to make tasks easier.
+      </p>
+      <div class="quote">
+        "I see code as a blend of logic and art—crafted with intention, clarity, and curiosity."
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" style="padding:4em 2vw;">
+    <h2>My <span class="gradient-text">Skills</span></h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="cat-title">Frontend
+          <span></span>
+        </div>
+        <div class="skills-list">
+          <div class="skill">HTML</div>
+          <div class="skill">CSS</div>
+          <div class="skill">JavaScript</div>
+          <div class="skill">React</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cat-title">Programming
+          <span></span>
+        </div>
+        <div class="skills-list">
+          <div class="skill">Python</div>
+          <div class="skill">JavaScript</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cat-title">Tools
+          <span></span>
+        </div>
+        <div class="skills-list">
+          <div class="skill">Git</div>
+          <div class="skill">VS Code</div>
+          <div class="skill">DevTools</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" style="padding:4em 2vw;">
+    <h2>Featured <span class="gradient-text">Projects</span></h2>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <h3>Tic Tac Toe (JavaScript)</h3>
+        <p>
+          A simple and interactive Tic Tac Toe game built using HTML, CSS, and JavaScript, featuring a clean interface, responsive layout, and smooth game logic that handles turns, win conditions, and draws. Demonstrates frontend fundamentals and DOM manipulation without frameworks.
+        </p>
+        <div class="proj-techs">
+          <span class="proj-tech">HTML</span>
+          <span class="proj-tech">CSS</span>
+          <span class="proj-tech">JavaScript</span>
+        </div>
+        <a class="proj-link" href="https://github.com/ManshaAgarwal716/my-projects" target="_blank">
+          <!-- Github icon -->
+          <svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:middle;fill:currentColor;" aria-hidden="true">
+            <path d="M12 .3A12,12 0 0 0 0 12a12,12 0 0 0 8.2 11.5c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.2-1.2-1.5-1.2-1.5-1-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.3 1.1 2.9.8 .1-.7.4-1.1.7-1.4-2.7-.3-5.5-1.3-5.5-5.8 0-1.3.5-2.3 1.2-3.2 0-.3-.3-1.2.1-2.5 0 0 1-.3 3.3 1.2A11.3 11.3 0 0 1 12 6.3A11.3 11.3 0 0 1 16 7c2.3-1.5 3.3-1.2 3.3-1.2.4 1.3.1 2.2.1 2.5.8.9 1.2 2 1.2 3.2 0 4.5-2.8 5.5-5.5 5.8.4.3.7 1 .7 2.1v3.1c0 .3.2.7.8.6A12,12 0 0 0 24 12 12,12 0 0 0 12 .3z"/>
+          </svg>
+          View on GitHub
+          <svg width="17" height="17" fill="none" style="vertical-align:sub;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24">
+            <path d="M18 13V21H6V13"></path><path d="M6 6V3H18V6"></path><polyline points="6 18 18 6"></polyline>
+          </svg>
+        </a>
+      </div>
+      <div class="proj-card">
+        <h3>Tic Tac Toe (Python)</h3>
+        <p>
+          A console-based Tic Tac Toe game developed in Python, focusing on logical structure, turn handling, win/draw detection, and user input validation. It highlights core programming concepts and clean, readable code while offering a fun two-player gameplay experience.
+        </p>
+        <div class="proj-techs">
+          <span class="proj-tech">Python</span>
+        </div>
+        <a class="proj-link" href="https://github.com/ManshaAgarwal716/TicTacToe" target="_blank">
+          <svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:middle;fill:currentColor;">
+            <path d="M12 .3A12,12 0 0 0 0 12a12,12 0 0 0 8.2 11.5c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.2-1.2-1.5-1.2-1.5-1-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.3 1.1 2.9.8 .1-.7.4-1.1.7-1.4-2.7-.3-5.5-1.3-5.5-5.8 0-1.3.5-2.3 1.2-3.2 0-.3-.3-1.2.1-2.5 0 0 1-.3 3.3 1.2A11.3 11.3 0 0 1 12 6.3A11.3 11.3 0 0 1 16 7c2.3-1.5 3.3-1.2 3.3-1.2.4 1.3.1 2.2.1 2.5.8.9 1.2 2 1.2 3.2 0 4.5-2.8 5.5-5.5 5.8.4.3.7 1 .7 2.1v3.1c0 .3.2.7.8.6A12,12 0 0 0 24 12 12,12 0 0 0 12 .3z"/>
+          </svg>
+          View on GitHub
+          <svg width="17" height="17" fill="none" style="vertical-align:sub;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24">
+            <path d="M18 13V21H6V13"></path><path d="M6 6V3H18V6"></path><polyline points="6 18 18 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <div class="philosophy">
+    "Great code should feel intuitive."
+    <div class="alt">"I love turning ideas into clean, functional experiences."</div>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding:4em 2vw;">
+    <h2>Contact</h2>
+    <div class="contact-card">
+      <div class="contact-socials">
+        <a href="https://github.com/ManshaAgarwal716" target="_blank" title="GitHub">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3A12,12 0 0 0 0 12a12,12 0 0 0 8.2 11.5c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.2-1.2-1.5-1.2-1.5-1-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.3 1.1 2.9.8 .1-.7.4-1.1.7-1.4-2.7-.3-5.5-1.3-5.5-5.8 0-1.3.5-2.3 1.2-3.2 0-.3-.3-1.2.1-2.5 0 0 1-.3 3.3 1.2A11.3 11.3 0 0 1 12 6.3A11.3 11.3 0 0 1 16 7c2.3-1.5 3.3-1.2 3.3-1.2.4 1.3.1 2.2.1 2.5.8.9 1.2 2 1.2 3.2 0 4.5-2.8 5.5-5.5 5.8.4.3.7 1 .7 2.1v3.1c0 .3.2.7.8.6A12,12 0 0 0 24 12 12,12 0 0 0 12 .3z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/mansha-agarwal-198759369" target="_blank" title="LinkedIn">
+          <svg width="30" height="30" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.3c-.97 0-1.75-.78-1.75-1.75s.78-1.75 1.75-1.75 1.75.78 1.75 1.75-.78 1.75-1.75 1.75zm15.5 11.3h-3v-5.6c0-1.32-.47-2.22-1.66-2.22-.91 0-1.45.61-1.69 1.19-.09.23-.11.56-.11.88v5.75h-3s.04-9.33 0-10.3h3v1.46c.4-.62 1.11-1.5 2.7-1.5 1.97 0 3.49 1.3 3.49 4.07v6.27z"/></svg>
+        </a>
+        <a href="mailto:ssridhiman2009@gmail.com" class="email-link" title="Mail">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24" style="margin-right:8px;">
+            <path d="M20 4H4c-1.103 0-2 .897-2 2v12c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zm0 2v.511l-8 5.053-8-5.053V6h16zM4 18V8.489l8 5.055 8-5.055V18H4z"/>
+          </svg>
+         
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Mansha Agarwal. Crafted with logic and creativity.
+  </footer>
+</main>
+</body>
+</html>
